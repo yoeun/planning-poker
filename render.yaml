@@ -1,9 +1,15 @@
+# Render Blueprint for the live service. Redis runs inside the container (see start.sh), so REDIS_URL is localhost.
 services:
   - type: web
     name: planning-poker
-    env: docker
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: commit
     dockerfilePath: ./Dockerfile
     dockerContext: .
+    healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
@@ -11,8 +17,6 @@ services:
         value: 3001
       - key: REDIS_URL
         value: redis://localhost:6379
+      # The site's public address, set in the dashboard (the service URL is planning-poker-m5jf.onrender.com).
       - key: CLIENT_URL
-        value: https://planning-poker.onrender.com
-    healthCheckPath: /
-    autoDeploy: true
-
+        sync: false
